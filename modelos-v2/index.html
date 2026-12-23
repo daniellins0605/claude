@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vendaly · 3 modelos novos</title>
+<title>Vendaly · modelos novos</title>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -62,6 +62,44 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background
 #sw{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:4px;padding:6px;background:#241B1E;border-radius:14px;box-shadow:0 10px 30px rgba(30,10,18,.3);white-space:nowrap}
 #sw button{border:0;background:none;color:#CDBFC4;font:600 13px Onest;padding:9px 16px;border-radius:9px;cursor:pointer}#sw button.on{background:#fff;color:#241B1E}
 @media(max-width:1000px){.g2,.gr,.row3{grid-template-columns:minmax(0,1fr)}.ex{margin:0;text-align:left}main{padding:14px 12px}h1{font-size:28px}#sw{width:calc(100% - 16px)}#sw button{flex:1;padding:9px 4px;font-size:12px}.alert{flex-wrap:wrap}.alert .btn{margin-left:24px}}
+
+.stp{font:600 12px Onest;color:var(--w);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px}.stp:first-child{margin-top:0}
+.seg{position:relative}.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);background:var(--w);border-radius:9px;transition:transform .35s var(--e)}
+.seg button{position:relative;transition:color .25s}.seg button.on{background:none}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.verdict{font:600 22px/1.25 'Bricolage Grotesque';letter-spacing:-.02em}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--soft);margin:16px 0 12px}
+.bar i{display:block;height:100%;width:0;transition:width .7s var(--e);box-shadow:inset -2px 0 #fff}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute)}.leg span{display:flex;gap:6px;align-items:center}.leg i{width:10px;height:10px;border-radius:3px}.leg b{color:var(--ink);font-weight:600}
+.grid .box,.row3 .box{transition:box-shadow .25s,transform .25s var(--e)}
+.row3 .box:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(70,20,40,.09)}
+main:not([hidden]) .box{animation:up .55s var(--e) both}main:not([hidden]) .row3 .box:nth-child(2){animation-delay:.07s}main:not([hidden]) .row3 .box:nth-child(3){animation-delay:.14s}
+.q{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #BFAFB5;background:#fff;color:var(--mute);font:600 11px Onest;cursor:help;margin-left:5px;vertical-align:1px;padding:0;flex:none;transition:.2s}
+.q:hover,.q.on{background:var(--w);border-color:var(--w);color:#fff;transform:scale(1.12)}
+#pop{position:absolute;z-index:20;width:min(300px,calc(100vw - 24px));background:#241B1E;color:#fff;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.45;box-shadow:0 14px 34px rgba(30,10,18,.32);animation:pop .18s var(--e)}
+#pop b{display:block;font:600 15px 'Bricolage Grotesque';margin-bottom:4px}#pop code{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #4A3C42;font:12px/1.55 ui-monospace,Menlo,monospace;color:#E5D3DA;white-space:normal}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.adv{margin-top:16px;padding:0;overflow:hidden}
+.advh{display:flex;width:100%;align-items:center;gap:16px;border:0;background:none;padding:20px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;flex-wrap:wrap;transition:background .2s}.advh:hover{background:var(--tint)}
+.advh .t{flex:1;min-width:220px}.advh h2{margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--tint);color:var(--w);border-radius:10px;padding:6px 11px;font-size:13px}.chip b{font-weight:600}
+.chev{width:36px;height:36px;border-radius:50%;background:var(--w);color:#fff;display:grid;place-items:center;flex:none;transition:transform .45s var(--e)}.open .chev{transform:rotate(180deg)}
+.advb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--e),visibility .55s}.open .advb{grid-template-rows:1fr;visibility:visible}.advb>div{overflow:hidden;min-height:0}
+.advi{padding:4px 20px 22px;border-top:1px solid var(--line)}
+.sec{margin-top:22px;opacity:0;transform:translateY(12px);transition:opacity .45s var(--e),transform .45s var(--e)}.open .sec{opacity:1;transform:none;transition-delay:calc(var(--i)*90ms + .12s)}
+.sec h2{font-size:17px;margin-bottom:10px}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m{border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;transition:border-color .2s,transform .25s var(--e)}.m:hover{border-color:var(--w);transform:translateY(-2px)}
+.m span{display:flex;align-items:center;font-size:12.5px;color:var(--mute);font-weight:600}.m strong{display:block;font:600 24px/1.2 'Bricolage Grotesque';color:var(--v,var(--ink));margin-top:4px}.m small{display:block;font-size:12px;color:var(--mute)}
+.fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fs .f{margin:0}.fs .f input{font-size:20px}
+.ruler{position:relative;height:14px;border-radius:8px;margin:34px 0 8px;transition:background .4s}
+.pin{position:absolute;top:-6px;width:4px;height:26px;border-radius:3px;background:var(--ink);margin-left:-2px;transition:left .6s var(--e)}.pin b{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:600;transition:transform .6s var(--e)}
+.say{border-radius:14px;padding:13px 16px;background:color-mix(in srgb,var(--v) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--v) 40%,#fff);margin-top:12px}
+.pt{transition:transform .5s var(--e)}
+.draw{stroke-dasharray:1;animation:draw 1.1s var(--e) both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.scan{position:relative;overflow:hidden}.scan:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(122,32,64,.12) 50%,transparent 70%);transform:translateX(-100%);animation:scan .8s var(--e)}@keyframes scan{to{transform:translateX(100%)}}
+.alert.out{animation:out .35s var(--e) forwards}@keyframes out{to{opacity:0;transform:translateX(40px)}}
+@media(max-width:1000px){.ms,.fs{grid-template-columns:repeat(2,minmax(0,1fr))}.m strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.sec{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="in"><span class="logo">Vendaly</span><span class="what" id="what"></span><span class="ex">Protótipo. Taxas, pedidos e produtos são exemplos e não foram conferidos em fontes oficiais.</span></div></header>
@@ -70,24 +108,43 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background
  <h1>Preço certo</h1><p class="sub">Coloque anúncio e devolução na conta e veja os degraus em que cobrar mais faz sobrar menos.</p>
  <div class="grid g2">
   <section class="box">
-   <div class="seg" id="seg"></div>
+   <p class="stp">1 · Onde você vende</p><div class="seg" id="seg"></div><p class="stp">2 · Preço e custo</p>
    <label class="f"><span>Preço de venda</span><div><em>R$</em><input data-money="price" inputmode="numeric" autocomplete="off"></div></label>
    <label class="f"><span>Custo do produto</span><div><em>R$</em><input data-money="cost" inputmode="numeric" autocomplete="off"></div></label>
-   <div class="sl"><label for="ads">Gasto com anúncio (ACOS) <b id="adsv"></b></label><input type="range" id="ads" min="0" max="30" value="8"></div>
+   <p class="stp">3 · Anúncio e devolução</p><div class="sl"><label for="ads"><span>Anúncio, ACOS<button type="button" class="q" data-h="acos" aria-label="O que é ACOS">?</button></span> <b id="adsv"></b></label><input type="range" id="ads" min="0" max="30" value="8"></div>
    <div class="sl"><label for="ret">Vendas devolvidas <b id="retv"></b></label><input type="range" id="ret" min="0" max="20" value="4"></div>
    <label class="f"><span>Quanto cada devolução custa</span><div><em>R$</em><input data-money="back" inputmode="numeric" autocomplete="off"></div></label>
-   <div class="sl"><label for="tgt">Margem que você quer <b id="tgtv"></b></label><input type="range" id="tgt" min="5" max="40" value="20"></div>
-   <p class="note">Imposto fixo em 4% neste exemplo. Devolução: a venda não paga e você arca com o custo informado.</p>
+   <div class="sl"><label for="tgt">Margem que você quer <b id="tgtv"></b></label><input type="range" id="tgt" min="5" max="40" value="15"></div>
+   <p class="note">Exemplo com imposto de 4% e considerando que a venda veio de anúncio.</p>
   </section>
   <div class="stack">
+   <section class="box"><div class="hero"><div class="verdict" id="verdict"></div><button type="button" class="btn g" id="goadv">Análise avançada ↓</button></div><div class="bar" id="bar"></div><div class="leg" id="leg"></div></section>
    <div class="row3">
     <section class="box"><h3>Sobra por venda</h3><div class="kpi" id="profit"></div><p class="note" id="mg"></p></section>
     <section class="box"><h3>Preço para a margem que você quer</h3><div class="kpi" id="ideal"></div><button class="btn g" id="use" style="margin-top:8px">Usar este preço</button></section>
-    <section class="box"><h3>ACOS máximo</h3><div class="kpi" id="acmax"></div><p class="note">Acima disso o anúncio dá prejuízo.</p></section>
+    <section class="box"><h3>ACOS de equilíbrio<button type="button" class="q" data-h="acoseq" aria-label="O que é ACOS de equilíbrio">?</button></h3><div class="kpi" id="acmax"></div><p class="note">Acima disso o anúncio dá prejuízo.</p></section>
    </div>
    <section class="box"><h3>Sobra em cada preço · as faixas coloridas são degraus</h3><svg id="chart" height="230"></svg><div id="step"></div></section>
   </div>
  </div>
+ <section class="box adv" id="adv">
+  <button type="button" class="advh" id="advh" aria-expanded="false" aria-controls="advb"><span class="t"><h2>Análise avançada da precificação</h2><span class="note">ROAS, CPA, CPC, TACOS, markup e projeção do mês. Passe o mouse ou toque no ? para entender cada termo.</span></span><span class="chips" id="chips"></span><span class="chev"><svg width="16" height="16" viewBox="0 0 16 16" style="width:16px"><path d="M3 6l5 5 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  <div class="advb" id="advb"><div><div class="advi">
+   <div class="sec" style="--i:0"><h2>Seus números de anúncio e operação</h2><div class="fs">
+    <label class="f"><span>Taxa de conversão (%)</span><div><input data-num="conv" inputmode="decimal" autocomplete="off"></div></label>
+    <label class="f"><span>CPC que você paga hoje</span><div><em>R$</em><input data-money="cpc" inputmode="numeric" autocomplete="off"></div></label>
+    <label class="f"><span>Vendas por mês</span><div><input data-num="qty" inputmode="numeric" autocomplete="off"></div></label>
+    <label class="f"><span>Vendas vindas de anúncio (%)</span><div><input data-num="share" inputmode="numeric" autocomplete="off"></div></label>
+    <label class="f"><span>Embalagem e outros por venda</span><div><em>R$</em><input data-money="pack" inputmode="numeric" autocomplete="off"></div></label>
+    <label class="f"><span>Custo fixo por mês</span><div><em>R$</em><input data-money="fix" inputmode="numeric" autocomplete="off"></div></label></div></div>
+   <div class="sec" style="--i:1"><h2>Limites do anúncio</h2>
+    <div class="ruler" id="ruler"><div class="pin" id="pin"><b id="pinv"></b></div></div>
+    <div class="leg"><span><i style="background:#19694F"></i>lucro dentro da meta</span><span><i style="background:#D9A520"></i>lucro abaixo da meta</span><span><i style="background:#C9371C"></i>prejuízo</span></div>
+    <div class="say" id="say"></div><div class="ms" id="mads" style="margin-top:12px"></div></div>
+   <div class="sec" style="--i:2"><h2>Saúde do preço</h2><div class="ms" id="mprice"></div></div>
+   <div class="sec" style="--i:3"><h2>Projeção do mês</h2><div class="ms" id="mmonth"></div></div>
+  </div></div></div>
+ </section>
 </main>
 
 <main id="m2" hidden>
@@ -141,36 +198,106 @@ const CH={ml:{n:'Mercado Livre',fee:p=>p*.12+(p<79?6:0)},
  sh:{n:'Shopee',fee:p=>p<80?p*.2+4.5:p<100?p*.14+16:p<200?p*.14+20:p*.14+26},
  tt:{n:'TikTok Shop',fee:p=>p<50?p*.1+4:p*.06+6}};
 const TAX=.04,col=m=>m>=20?'var(--ok)':m>=8?'var(--mid)':'var(--bad)';
-const seg=(el,get,set)=>{const draw=()=>el.innerHTML=Object.keys(CH).map(k=>`<button type="button" data-k="${k}" class="${k===get()?'on':''}">${CH[k].n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-k]');if(b){set(b.dataset.k);draw()}};draw()};
+const seg=(el,get,set)=>{const K=Object.keys(CH);el.innerHTML='<i></i>'+K.map(k=>`<button type="button" data-k="${k}">${CH[k].n}</button>`).join('');const draw=()=>{el.querySelector('i').style.transform=`translateX(calc(${K.indexOf(get())} * (100% + 4px)))`;el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===get()))};el.onclick=e=>{const b=e.target.closest('[data-k]');if(b){set(b.dataset.k);draw()}};draw()};
+/* número que anda até o novo valor */
+function tw(el,to,f){const from=el._v??0;el._v=to;cancelAnimationFrame(el._r);const t0=performance.now(),go=t=>{const x=Math.min(1,Math.max(0,(t-t0)/450)),e=1-Math.pow(1-x,3);el.textContent=f(from+(to-from)*e);if(x<1)el._r=requestAnimationFrame(go)};go(t0)}
 /* ===== 1: preço certo ===== */
-const money={price:8490,cost:3200,back:1500};let ch='sh';
+const money={price:8490,cost:3200,back:1500,cpc:45,pack:0,fix:150000},nums={conv:2.5,qty:200,share:40};let ch='sh';
 document.querySelectorAll('[data-money]').forEach(e=>{const k=e.dataset.money;e.value=fmt(money[k]/100);
  e.oninput=()=>{money[k]=Math.min(+(e.value.replace(/\D/g,'').slice(0,8)||0),9999999);e.value=fmt(money[k]/100);calc1()};
  /* ao entrar no campo o valor fica selecionado; o primeiro dígito começa um valor novo */
  e.onfocus=()=>e.select();e.onmouseup=ev=>ev.preventDefault()});
 const v=i=>+$(i).value;
-/* sobra esperada por venda, já com anúncio e devolução */
-function exp(P,acos=v('ads')){const c=money.cost/100,base=P-c-CH[ch].fee(P)-P*TAX-P*acos/100,r=v('ret')/100;return (1-r)*base-r*money.back/100}
+document.querySelectorAll('[data-num]').forEach(e=>{const k=e.dataset.num;e.value=String(nums[k]).replace('.',',');e.oninput=()=>{const n=parseFloat(e.value.replace(',','.'));nums[k]=Math.max(0,Math.min(isFinite(n)?n:0,k==='qty'?999999:100));calc1()};e.onfocus=()=>e.select();e.onmouseup=ev=>ev.preventDefault()});
+/* sobra esperada por venda, já com anúncio e devolução (o anúncio é pago mesmo quando a venda volta) */
+function exp(P,acos=v('ads')){const c=(money.cost+money.pack)/100,base=P-c-CH[ch].fee(P)-P*TAX,r=v('ret')/100;return (1-r)*base-r*money.back/100-P*acos/100}
 /* degraus: trechos em que um preço maior sobra menos que algum preço menor */
 function steps(max){const z=[];let best=-1e9,bp=0,open=null;for(let c=100;c<=max*100;c+=5){const P=c/100,l=exp(P);if(l<best-.005){if(!open){open={from:P,best,bp}}}else{if(open){open.to=P;z.push(open);open=null}best=l;bp=P}}if(open){open.to=max;z.push(open)}return z}
 let ideal=null;
-function calc1(){const P=money.price/100,p=exp(P),m=P?p/P*100:0;
- $('adsv').textContent=v('ads')+'%';$('retv').textContent=v('ret')+'%';$('tgtv').textContent=v('tgt')+'%';
- $('profit').textContent=R(p);$('profit').style.setProperty('--v',col(m));$('mg').textContent=P?pc(m)+' de margem':'Digite o preço';
- ideal=null;for(let c=100;c<=1000000;c+=10){if(exp(c/100)/(c/100)*100>=v('tgt')){ideal=c/100;break}}
- $('ideal').textContent=ideal?R(ideal):'Não alcança';$('use').hidden=!ideal;
- const am=P?Math.max(0,exp(P,0)/(P*(1-v('ret')/100))*100):0;$('acmax').textContent=am>0?pc(am):'0%';
+function calc1(){const P=money.price/100,p=exp(P),m=P?p/P*100:0,T=v('tgt');
+ $('adsv').textContent=v('ads')+'%';$('retv').textContent=v('ret')+'%';$('tgtv').textContent=T+'%';
+ tw($('profit'),p,R);$('profit').style.setProperty('--v',p<=0?'var(--bad)':m<T?'var(--mid)':'var(--ok)');$('mg').textContent=P?pc(m)+' de margem':'Digite o preço';
+ ideal=null;for(let c=100;c<=1000000;c+=10){if(exp(c/100)/(c/100)*100>=T){ideal=c/100;break}}
+ if(ideal)tw($('ideal'),ideal,R);else{cancelAnimationFrame($('ideal')._r);$('ideal').textContent='Não alcança'};$('use').hidden=!ideal;
+ const am=P?Math.max(0,exp(P,0)/P*100):0;tw($('acmax'),am,x=>pc(x));
+ $('verdict').innerHTML=!P?'Digite um preço para começar.':p<=0?`<span style="color:var(--bad)">Você perde dinheiro</span> em cada venda a ${R(P)}.`:m<T?`<span style="color:var(--mid)">Dá lucro, mas abaixo da sua meta.</span> Sobram ${R(p)} a cada ${R(P)}.`:`<span style="color:var(--ok)">Preço saudável.</span> Sobram ${R(p)} a cada ${R(P)}.`;
+ breakdown(P,p);advanced(P,p,am);
  const max=Math.max(150,Math.ceil(P*1.5/10)*10),z=steps(max),svg=$('chart'),W=Math.max(260,svg.clientWidth||svg.parentElement.clientWidth-40),H=230;
  const pts=[];for(let i=0;i<=300;i++){const x=1+(max-1)*i/300;pts.push([x,exp(x)])}
  const lo=Math.min(0,...pts.map(a=>a[1]),p),hi=Math.max(1,...pts.map(a=>a[1]),p),X=x=>x/max*W,Y=y=>10+(hi-y)/(hi-lo)*(H-40);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svg.innerHTML=z.map(s=>`<rect x="${X(s.from)}" y="10" width="${Math.max(3,X(s.to)-X(s.from))}" height="${H-40}" fill="#FBE7B5" opacity=".75"/>`).join('')+
+ const first=!svg._drawn;svg._drawn=true;svg.innerHTML=z.map(s=>`<rect x="${X(s.from)}" y="10" width="${Math.max(3,X(s.to)-X(s.from))}" height="${H-40}" fill="#FBE7B5" opacity=".75"/>`).join('')+
   `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#6B5E62" stroke-dasharray="3 5" opacity=".6"/><text x="${W}" y="${Y(0)-5}" text-anchor="end">sem lucro</text>`+
-  `<path d="${pts.map((a,i)=>(i?'L':'M')+X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('')}" fill="none" stroke="#7A2040" stroke-width="2.4" stroke-linejoin="round"/>`+
-  `<circle cx="${X(P)}" cy="${Y(p)}" r="8" fill="${p>0?'#19694F':'#C9371C'}" stroke="#fff" stroke-width="3"/><text x="0" y="${H-6}">R$ 0</text><text x="${W}" y="${H-6}" text-anchor="end">${R(max)}</text>`;
+  `<path d="${pts.map((a,i)=>(i?'L':'M')+X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('')}" fill="none" stroke="#7A2040" stroke-width="2.4" stroke-linejoin="round" ${first?'class="draw" pathLength="1"':''}/>`+
+  `<g class="pt" style="transform:translate(${(svg._pt||[X(P),Y(p)])[0]}px,${(svg._pt||[X(P),Y(p)])[1]}px)"><circle r="8" fill="${p>0?'#19694F':'#C9371C'}" stroke="#fff" stroke-width="3"/></g><text x="0" y="${H-6}">R$ 0</text><text x="${W}" y="${H-6}" text-anchor="end">${R(max)}</text>`;
+ svg._pt=[X(P),Y(p)];svg.getBoundingClientRect();svg.querySelector('.pt').style.transform=`translate(${X(P)}px,${Y(p)}px)`;
  const here=z.find(s=>P>=s.from&&P<s.to);
  $('step').innerHTML=here?`<div class="warn"><div><b>Você está num degrau.</b><br>A ${R(here.bp)} sobra ${R(here.best)}, ou seja, ${R(here.best-p)} a mais cobrando menos. O degrau vai até cerca de ${R(here.to)}.</div><button class="btn" data-p="${here.bp}">Baixar para ${R(here.bp)}</button></div>`
   :`<div class="warn fine"><span>${z.length?`Seu preço está fora dos degraus. O próximo começa em ${R((z.find(s=>s.from>P)||z[0]).from)}.`:'Não há degrau neste canal com esses valores.'}</span></div>`}
+/* para onde vai o preço */
+const PARTS=[['Produto','#4B3A40'],['Taxa do canal','#7A2040'],['Imposto','#B0697F'],['Anúncio','#D9A520'],['Devoluções','#C9C0C3'],['Sobra','#19694F']];
+$('bar').innerHTML=PARTS.map(a=>`<i style="background:${a[1]}" title="${a[0]}"></i>`).join('');
+$('leg').innerHTML=PARTS.map(a=>`<span><i style="background:${a[1]}"></i>${a[0]} <b></b></span>`).join('');
+function breakdown(P,p){const r=v('ret')/100,c=(money.cost+money.pack)/100,fee=P?CH[ch].fee(P):0;
+ const prod=(1-r)*c,tax=(1-r)*P*TAX,taxa=(1-r)*fee,ad=P*v('ads')/100,dev=r*(P+money.back/100),vals=[prod,taxa,tax,ad,dev,Math.max(0,p)];
+ const tot=Math.max(P,prod+taxa+tax+ad+dev+Math.max(0,p))||1;
+ [...$('bar').children].forEach((e,i)=>e.style.width=vals[i]/tot*100+'%');
+ $('leg').querySelectorAll('b').forEach((e,i)=>tw(e,i===5?p:vals[i],R))}
+/* ===== análise avançada ===== */
+const x2=n=>n.toFixed(2).replace('.',',')+'x',roas=a=>a>0?x2(100/a):'—';
+let A={};
+const HELP={
+ acos:['ACOS','Quanto do valor vendido por anúncio foi gasto no anúncio. Quanto menor, melhor.','ACOS = gasto em Ads ÷ vendas por Ads'],
+ roas:['ROAS','Quantos reais de venda voltam para cada R$ 1 investido em anúncio. É o ACOS ao contrário.','ROAS = vendas por Ads ÷ gasto em Ads'],
+ acoseq:['ACOS de equilíbrio','O máximo de ACOS que o anúncio pode ter sem dar prejuízo. Acima disso você paga para vender.',()=>`sobra antes do Ads ${R(A.mc)} ÷ preço ${R(A.P)} = ${pc(A.eq)}`],
+ roaseq:['ROAS de equilíbrio','O menor ROAS que não dá prejuízo. Se o seu estiver abaixo, a campanha perde dinheiro.',()=>`100 ÷ ACOS de equilíbrio ${pc(A.eq)} = ${roas(A.eq)}`],
+ roasobj:['ROAS objetivo','O ROAS para configurar na campanha se você quer anunciar e ainda ficar com a margem desejada.',()=>A.alvo>0?`100 ÷ (${pc(A.eq)} − meta ${v('tgt')}%) = ${roas(A.alvo)}`:'Com este preço a meta não cabe nem sem anúncio.'],
+ cpa:['CPA máximo','Custo por aquisição: o máximo que você pode gastar em anúncio para conseguir uma venda.',()=>`é a sobra antes do Ads: ${R(A.mc)}`],
+ cpc:['CPC máximo','Custo por clique: o máximo que dá para pagar em cada clique sem prejuízo, pela sua conversão.',()=>`CPA máximo ${R(A.mc)} × conversão ${String(nums.conv).replace('.',',')}% = ${R(A.cpcmax)}`],
+ cpcobj:['CPC objetivo','O CPC que ainda deixa a margem que você quer.',()=>`(sobra antes do Ads − meta) × conversão = ${R(A.cpcobj)}`],
+ clk:['Cliques por venda','Quantos cliques você precisa, em média, para sair uma venda.',()=>`100 ÷ conversão ${String(nums.conv).replace('.',',')}%`],
+ mc:['Margem de contribuição','O que sobra de cada venda antes do anúncio e dos custos fixos. Já desconta produto, taxa, imposto e devoluções.',()=>`${R(A.mc)} ÷ ${R(A.P)} = ${pc(A.eq)}`],
+ roi:['ROI por venda','Quanto o lucro representa sobre o que você colocou no produto.',()=>`lucro ${R(A.p)} ÷ produto e embalagem ${R(A.c)}`],
+ mkp:['Markup','Quantas vezes o preço de venda é maior que o custo. Não é o mesmo que margem.',()=>`preço ${R(A.P)} ÷ custo ${R(A.c)}`],
+ min:['Preço mínimo','O menor preço que não dá prejuízo, já com o anúncio atual.','testado centavo a centavo na tabela do canal'],
+ cup:['Desconto máximo','Quanto dá para baixar em cupom ou campanha antes de começar a perder.',()=>`1 − preço mínimo ${R(A.min)} ÷ preço ${R(A.P)}`],
+ tacos:['TACOS','Quanto o gasto em anúncio pesa sobre todas as suas vendas, inclusive as que vieram sem anúncio.',()=>`ACOS ${v('ads')}% × vendas por Ads ${nums.share}% = ${pc(v('ads')*nums.share/100)}`],
+ inv:['Investimento em Ads','Quanto o mês pede de anúncio para manter esse ACOS. O orçamento diário é o total dividido por 30.','vendas por Ads × preço × ACOS'],
+ luc:['Lucro no mês','Vendas com e sem anúncio, menos o custo fixo.','(sobra com Ads × vendas por Ads) + (sobra sem Ads × demais) − fixo'],
+ pe:['Ponto de equilíbrio','Quantas vendas no mês pagam o custo fixo. Daí para frente é lucro.','custo fixo ÷ sobra média por venda'],
+ fat:['Faturamento','Tudo que entra em vendas no mês, antes de qualquer desconto.','preço × vendas']};
+const q=k=>`<button type="button" class="q" data-h="${k}" aria-label="O que é ${HELP[k][0]}">?</button>`;
+function cards(id,list){const el=$(id);if(!el.children.length)el.innerHTML=list.map(a=>`<div class="m"><span>${a[0]}${q(a[1])}</span><strong></strong><small></small></div>`).join('');
+ list.forEach((a,i)=>{const c=el.children[i],st=c.querySelector('strong');if(a[2]===null){cancelAnimationFrame(st._r);st.textContent='—';st._v=0}else tw(st,a[2],a[3]);st.style.setProperty('--v',a[5]?`var(${a[5]})`:'var(--ink)');c.querySelector('small').textContent=a[4]||''})}
+function advanced(P,p,am){const r=v('ret')/100,T=v('tgt'),a=v('ads'),mc=exp(P,0),c=(money.cost+money.pack)/100,conv=nums.conv/100,cpc=money.cpc/100,sh=nums.share/100,n=nums.qty,fix=money.fix/100;
+ let min=null;for(let x=100;x<=1000000;x+=5){if(exp(x/100)>=0){min=x/100;break}}
+ const eq=am,alvo=eq-T,cpcmax=Math.max(0,mc)*conv,cpcobj=Math.max(0,mc-P*T/100)*conv,mine=P&&conv?cpc/(conv*P)*100:0;
+ A={P,p,mc,eq,alvo,cpcmax,cpcobj,c,min:min||0};
+ $('chips').innerHTML=`<span class="chip">ROAS de equilíbrio <b>${roas(eq)}</b></span><span class="chip">CPA máximo <b>${R(Math.max(0,mc))}</b></span><span class="chip">CPC máximo <b>${R(cpcmax)}</b></span>`;
+ const end=Math.max(30,Math.ceil(Math.max(eq,mine,a)*1.25/5)*5),X=y=>Math.max(0,Math.min(100,y/end*100)),g=X(alvo),y=X(eq);
+ $('ruler').style.background=`linear-gradient(90deg,#19694F ${g}%,#D9A520 ${g}% ${y}%,#C9371C ${y}%)`;
+ const pin=X(mine);$('pin').style.left=pin+'%';$('pinv').textContent='seu CPC hoje: ACOS '+pc(mine);$('pinv').style.transform=`translateX(-${pin}%)`;
+ const st=!P||!conv?['--mid','Preencha preço e taxa de conversão para ver o veredito.']:mine>eq?['--bad',`<b>Seu anúncio está dando prejuízo.</b> Você paga ${R(cpc)} por clique e o limite é ${R(cpcmax)}. ${cpcobj>0?`Para ficar na meta, o lance precisa cair para até ${R(cpcobj)}.`:'Neste preço a meta não cabe, então vale subir o preço antes de anunciar.'}`]:mine>alvo?['--mid',`<b>O anúncio paga, mas come a sua meta.</b> Você paga ${R(cpc)} por clique. ${cpcobj>0?`Para ficar com ${T}% de margem, pague até ${R(cpcobj)}.`:'Neste preço a meta não cabe nem sem anúncio.'}`]:['--ok',`<b>Há folga para anunciar.</b> Você paga ${R(cpc)} por clique e pode ir até ${R(cpcobj)} sem sair da meta.`];
+ $('say').style.setProperty('--v',`var(${st[0]})`);$('say').innerHTML=st[1];
+ cards('mads',[['ACOS de equilíbrio','acoseq',eq,pc,'acima disso, prejuízo'],['ROAS de equilíbrio','roaseq',eq>0?100/eq:null,x2,'abaixo disso, prejuízo'],['ROAS objetivo','roasobj',alvo>0?100/alvo:null,x2,alvo>0?`para sobrar ${T}%`:'meta não cabe neste preço'],['CPA máximo','cpa',Math.max(0,mc),R,'por venda'],
+  ['CPC máximo','cpc',cpcmax,R,'no limite, sem lucro'],['CPC objetivo','cpcobj',cpcobj,R,'mantendo a meta','--ok'],['Cliques por venda','clk',conv?1/conv:null,x=>Math.round(x).toString(),'em média'],['ROAS hoje','roas',mine>0?100/mine:null,x2,'pelo CPC informado',mine>eq?'--bad':mine>alvo?'--mid':'--ok']]);
+ cards('mprice',[['Margem de contribuição','mc',mc,R,pc(eq)+' do preço',mc>0?'':'--bad'],['ROI por venda','roi',c?p/c*100:null,pc,'com o anúncio atual',p>0?'':'--bad'],['Markup','mkp',c?P/c:null,x2,'preço sobre custo'],['Preço mínimo','min',min,R,'sem prejuízo'],
+  ['Desconto máximo','cup',P&&min?Math.max(0,(1-min/P)*100):null,pc,'em cupom ou campanha']]);
+ const unit=sh*p+(1-sh)*mc,luc=n*unit-fix,inv=n*sh*P*a/100;
+ cards('mmonth',[['Faturamento','fat',n*P,R,n+' vendas'],['Lucro no mês','luc',luc,R,'depois do custo fixo',luc>=0?'--ok':'--bad'],['Investimento em Ads','inv',inv,R,R(inv/30)+' por dia'],['TACOS','tacos',a*sh,pc,'sobre todas as vendas'],['Ponto de equilíbrio','pe',unit>0?Math.ceil(fix/unit):null,x=>Math.ceil(x-1e-9)+' vendas',unit>0?'por mês':'cada venda dá prejuízo']]);
+}
+$('advh').onclick=()=>{const o=$('adv').classList.toggle('open');$('advh').setAttribute('aria-expanded',o)};
+$('goadv').onclick=()=>{if(!$('adv').classList.contains('open'))$('advh').click();$('adv').scrollIntoView({behavior:'smooth'})};
+/* explicação dos termos: passa o mouse ou toca */
+let pop=null,at=null,pinned=false;
+const hide=()=>{pop&&pop.remove();at&&at.classList.remove('on');pop=at=null;pinned=false};
+function show(b){if(at===b)return;hide();const h=HELP[b.dataset.h],f=typeof h[2]==='function'?h[2]():h[2];pop=document.createElement('div');pop.id='pop';pop.setAttribute('role','tooltip');pop.innerHTML=`<b>${h[0]}</b>${h[1]}<code>${f}</code>`;document.body.appendChild(pop);at=b;b.classList.add('on');
+ const r=b.getBoundingClientRect(),w=pop.offsetWidth,hg=pop.offsetHeight,x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),above=r.bottom+hg+16>innerHeight&&r.top>hg+16;
+ pop.style.left=x+scrollX+'px';pop.style.top=(above?r.top-hg-10:r.bottom+10)+scrollY+'px'}
+const hover=matchMedia('(hover:hover)').matches;
+if(hover){addEventListener('mouseover',e=>{const b=e.target.closest('.q');if(b&&!pinned)show(b)});addEventListener('mouseout',e=>{if(e.target.closest('.q')&&!pinned)hide()})}
+addEventListener('click',e=>{const b=e.target.closest('.q');if(b){e.preventDefault();if(at===b&&pinned)hide();else{show(b);pinned=true}}else if(!e.target.closest('#pop'))hide()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 function setPrice(p){money.price=Math.round(p*100);document.querySelector('[data-money=price]').value=fmt(p);calc1()}
 $('step').onclick=e=>{if(e.target.dataset.p)setPrice(+e.target.dataset.p)};$('use').onclick=()=>ideal&&setPrice(ideal);
 ['ads','ret','tgt'].forEach(i=>$(i).oninput=calc1);
@@ -195,7 +322,7 @@ function check(){let skipped=0;const rows=[];
  $('tbl').innerHTML=rows.length?'<thead><tr><th>Pedido</th><th>Produto</th><th class="n">Preço</th><th class="n">Tarifa cobrada</th><th class="n">Esperada</th><th class="n">Diferença</th><th>Motivo</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr style="--i:${i}"><td>${esc(r.id)}</td><td>${esc(r.n)}</td><td class="n">${R(r.P)}</td><td class="n">${R(r.fee)}</td><td class="n">${R(r.want)}</td><td class="n" style="font-weight:600;color:${r.d?'var(--bad)':'var(--mute)'}">${r.d?R(r.d):'ok'}</td><td>${r.why?`<span class="badge" style="--v:var(--mid)">${r.why}</span>`:''}</td></tr>`).join('')+'</tbody>':'';
  $('claim').hidden=!bad.length;
  $('ctext').value=`Olá. Conferi meus pedidos na ${CH[ch2].n} e encontrei diferenças que somam ${R(tot)}. Peço a revisão dos pedidos abaixo:\n`+bad.map(r=>`Pedido ${r.id} (${r.n}): ${R(r.d)}, ${r.why}.`).join('\n');$('copied').textContent=''}
-$('run').onclick=check;
+$('run').onclick=()=>{const b=$('tbl').closest('.box');b.classList.remove('scan');b.offsetWidth;b.classList.add('scan');$('total')._v=0;check()};
 seg($('seg2'),()=>ch2,k=>{ch2=k;check()});
 const read=f=>f&&f.text().then(t=>{$('txt').value=t.trim();check()});
 $('file').onchange=e=>read(e.target.files[0]);
@@ -216,13 +343,13 @@ function today(){
  al.sort((a,b)=>(a.v==='--bad'?0:1)-(b.v==='--bad'?0:1));
  $('kpis').innerHTML=[['Sobra prevista no mês',R(month),'--ok','Pelas vendas de exemplo'],['Pedem decisão',al.length,al.length?'--mid':'--ok','produtos'],['Produtos vigiados',P3.length,'--ink','recalculados a cada mudança de taxa']].map(([t,val,c,n])=>`<section class="box"><h3>${t}</h3><div class="kpi" style="--v:var(${c})">${val}</div><p class="note">${n}</p></section>`).join('');
  $('alerts').innerHTML=al.length?al.map((a,j)=>`<div class="alert" style="--v:var(${a.v});--i:${j}"><i></i><div><b>${a.t}</b><p>${a.d}</p></div><button class="btn g" data-a="${j}">${a.b}</button></div>`).join(''):'<p class="note">Nada pendente. Seus produtos estão fora dos degraus e com margem.</p>';
- $('alerts').onclick=e=>{const j=e.target.dataset.a;if(j!==undefined){al[j].f();today()}};
+ $('alerts').onclick=e=>{const j=e.target.dataset.a;if(j!==undefined){e.target.closest('.alert').classList.add('out');setTimeout(()=>{al[j].f();today()},320)}};
  $('watch').innerHTML='<thead><tr><th>Produto</th><th>Canal</th><th class="n">Preço</th><th class="n">Sobra</th><th class="n">Margem</th></tr></thead><tbody>'+P3.map((x,i)=>{const s=sobra(x),m=s/x.p*100;return`<tr style="--i:${i}"><td>${x.n}</td><td>${CH[x.k].n}</td><td class="n">${R(x.p)}</td><td class="n">${R(s)}</td><td class="n"><span class="badge" style="--v:${col(m)}">${pc(m)}</span></td></tr>`}).join('')+'</tbody>';
  $('wamsg').innerHTML=al.length?`<b>Vendaly</b><br>${al[0].t}. ${al[0].d}`:'<b>Vendaly</b><br>Tudo certo com seus produtos esta semana.'}
 let wa=false;$('wabtn').onclick=()=>{wa=!wa;$('wabtn').textContent=wa?'Desligar avisos':'Ligar avisos';$('waon').textContent=wa?'Simulação: nenhuma mensagem é enviada.':''};
 /* navegação */
-const WHAT={1:'Modelo 1: o simulador que mostra o que as calculadoras comuns não mostram',2:'Modelo 2: o dinheiro que dá para recuperar',3:'Modelo 3: a tela inicial que vigia a loja'};
-function go(m){[1,2,3].forEach(i=>$('m'+i).hidden=i!=m);document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('what').textContent=WHAT[m];scrollTo(0,0);({1:calc1,2:check,3:today})[m]()}
+const WHAT={1:'Modelo 1: o simulador simples por cima, completo por dentro',2:'Modelo 2: o dinheiro que dá para recuperar',3:'Modelo 3: a tela inicial que vigia a loja'};
+function go(m){hide();[1,2,3].forEach(i=>$('m'+i).hidden=i!=m);document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('what').textContent=WHAT[m];scrollTo(0,0);({1:calc1,2:check,3:today})[m]()}
 document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>go(b.dataset.m));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('m1').hidden)calc1()},120)});
 document.fonts.ready.then(()=>go(1));
