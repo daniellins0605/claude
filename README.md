@@ -8,4 +8,6 @@ Protótipos da Vendaly, plataforma para sellers de marketplace.
 
 - `vendaly-v2/index.html`: versão salva com o preço acompanhando a margem. Não alterar.
 
+- `modelos-v3/index.html`: três posicionamentos da precificação (Canais, Foco no preço, Raias), em avaliação.
+
 As taxas e notícias são de exemplo e ainda não foram conferidas nas páginas oficiais.
