@@ -124,7 +124,7 @@ tr.cur1 td{background:var(--soft)}tr.cur1 td:first-child{box-shadow:inset 3px 0 
 @media(max-width:520px){header{position:relative}#alybtn{position:absolute;right:16px;top:9px}}
 .mks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.mk{display:flex;flex-direction:column;gap:8px;transition:border-color .25s}.mk.on{border-color:var(--w)}.mk .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.mk .hd h2{margin:0}
 .swt{border:0;background:none;padding:4px;cursor:pointer}.swt i{display:block;width:40px;height:23px;border-radius:13px;background:#CFC5C9;position:relative;transition:background .25s}.swt i:after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .3s var(--e)}.swt[aria-checked=true] i{background:var(--w)}.swt[aria-checked=true] i:after{transform:translateX(17px)}
-.mk details summary{cursor:pointer;font:600 13px Onest;color:var(--w);padding:4px 0}.mk .two3,.addf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mk .f input,.addf .f input,.taxf input{font-size:18px}.addf{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:stretch}.addf .btn{min-height:52px}
+.mk details summary{cursor:pointer;font:600 13px Onest;color:var(--w);padding:4px 0}.mk .two3,.addf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mk .f input,.addf .f input,.taxf input{font-size:18px}.f select{border:0;background:none;outline:0;width:100%;font:600 18px 'Bricolage Grotesque';color:var(--ink);margin-left:-4px;cursor:pointer}.addf{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:stretch}.addf .btn{min-height:52px}
 .warnl{font-size:13px;color:var(--mid);margin-top:8px}.warnl button{border:0;background:none;color:var(--w);font:600 13px Onest;text-decoration:underline;cursor:pointer;padding:0}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:500;opacity:0;transition:.35s var(--e);z-index:30;pointer-events:none;max-width:90vw}#toast.on{transform:translate(-50%,0);opacity:1}
 @media(max-width:1100px){header div{gap:8px 12px}.right{order:2}#nav{order:3;overflow-x:auto}#nav button{flex:1 0 auto;padding:8px 12px}.plans{grid-template-columns:minmax(0,1fr)}.foot{padding:6px 12px 20px}}
@@ -184,18 +184,18 @@ tr.cur1 td{background:var(--soft)}tr.cur1 td:first-child{box-shadow:inset 3px 0 
  </div>
 </main>
 <main id="pMk" class="pg" hidden>
- <div class="ph"><div><h1>Marketplaces</h1><p>Ligue os que você usa. Eles aparecem no Preço, nos Produtos e no Repasse.</p></div></div>
+ <div class="ph"><div><h1>Marketplaces</h1><p>Ligue os que você usa. As regras foram pesquisadas em 23/12/2026. Frete e mensalidade ficam fora da conta.</p></div></div>
  <div class="chips" id="mkpais" style="margin:0"></div>
  <div class="mks" id="mks"></div>
  <section class="box"><h2>Adicionar outro marketplace</h2><p class="note">Não achou na lista? Informe o nome e o que ele cobra. Ele entra no país selecionado acima.</p><form class="addf" id="mkadd" style="margin-top:12px"><label class="f"><span>Nome</span><div><input id="mkn" maxlength="28" autocomplete="off"></div></label><label class="f"><span>Comissão (%)</span><div><input id="mkc" inputmode="decimal" autocomplete="off"></div></label><label class="f"><span>Taxa fixa por venda</span><div><em id="mkcur"></em><input id="mkf" inputmode="decimal" autocomplete="off" placeholder="0"></div></label><button class="btn">Adicionar</button></form><p class="warnl" id="mkerr" role="alert"></p></section>
- <section class="box"><h2>Imposto sobre a venda</h2><p class="note" id="taxnote"></p><div style="max-width:220px;margin-top:12px"><label class="f taxf"><span id="taxlab"></span><div><input id="taxin" inputmode="decimal" autocomplete="off"></div></label></div></section>
+ <section class="box"><h2>Imposto sobre a venda</h2><p class="note" id="taxnote"></p><button type="button" class="btn g" id="taxiva" style="margin-top:10px"></button><div style="max-width:220px;margin-top:12px"><label class="f taxf"><span id="taxlab"></span><div><input id="taxin" inputmode="decimal" autocomplete="off"></div></label></div></section>
 </main>
 <main id="pPlanos" class="pg" hidden>
  <div style="text-align:center"><h1 style="margin-bottom:4px">Planos</h1><p class="note">Preços e limites são uma proposta, ainda não fechada.</p></div>
  <div class="seg bill" id="bill"><button type="button" data-y="0" class="on">Mensal</button><button type="button" data-y="1">Anual</button></div>
  <div class="plans" id="plans"></div>
 </main>
-<p class="foot">Protótipo. Taxas, pedidos, notícias e produtos são exemplos, ainda não conferidos nas tabelas oficiais.</p>
+<p class="foot">Protótipo. Pedidos, notícias e produtos são exemplos. As taxas vêm das fontes citadas em Marketplaces e podem mudar.</p>
 <aside id="aly" aria-label="Assistente"><div class="sh"><h2 data-ia></h2><button type="button" class="off" id="alyx">Fechar</button></div><p class="note">Respostas simuladas neste protótipo.</p><div class="log" id="log" aria-live="polite"></div><div class="sug" id="sug"></div><form class="ask" id="ask"><input id="aq" placeholder="Escreva sua pergunta" autocomplete="off" aria-label="Pergunta"><button class="btn">Enviar</button></form></aside>
 <div id="toast" role="status"></div>
 <script>
@@ -209,54 +209,63 @@ const fmt=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:C().d,maximumFracti
 const R=v=>(v<-(C().d?.004:.4)?'− ':'')+C().s+' '+fmt(Math.abs(v)),RB=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=v=>v.toFixed(1).replace('.',',').replace('-','−')+'%',x2=v=>v.toFixed(2).replace('.',',')+'x';
 const store={get(k){try{return JSON.parse(localStorage.getItem('vendaly5-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('vendaly5-'+k,JSON.stringify(v))}catch(e){}}};
 const FMT={R,pc,x:x2,n:v=>Math.round(v).toLocaleString('pt-BR'),v:v=>Math.ceil(v-1e-9)+' vendas'};
-/* pct = comissão usada na conta; r = faixa encontrada; null = não achei taxa pública, o seller informa */
-const Y=['yav.com.br, nov/2026','https://yav.com.br/comissoes-marketplace/'],W=['base.com, set/2026','https://base.com/es-MX/blog/comisiones-marketplace-mexico/'];
+/* pct = comissão geral; cat = por categoria; band = muda com o preço; add = taxa fixa; min = mínimo por item; iva = cobrado sobre a comissão
+   st: of = página oficial lida, se = fonte secundária, es = estimativa fraca. Regras conferidas em 23/12/2026 */
+const CATS={g:'Geral',e:'Eletrônicos',c:'Celulares',m:'Moda',h:'Casa',b:'Beleza',t:'Brinquedos'};
+const PCN=['PrecificaCanal, dez/2026','https://www.precificacanal.com.br/taxas/'],SNO=['Snowball Partners, dez/2026','https://snowballpartners.co/blogs/comisiones-mercado-libre-2026'];
 const CH={
- ml:{n:'Mercado Livre',c:'BR',r:'12% + R$ 6 abaixo de R$ 79',ex:1,base:p=>p*.12+(p<79?6:0)},
- sh:{n:'Shopee',c:'BR',g:'a',r:'20% + R$ 4,50 até R$ 79,99, depois 14% + R$ 16 a R$ 26',src:Y,base:p=>p<80?p*.2+4.5:p<100?p*.14+16:p<200?p*.14+20:p*.14+26},
- tt:{n:'TikTok Shop',c:'BR',r:'10% + R$ 4 abaixo de R$ 50, depois 6% + R$ 6',src:Y,base:p=>p<50?p*.1+4:p*.06+6},
- az:{n:'Amazon',c:'BR',g:'a',pct:12.5,r:'10% a 15%, conforme a categoria',src:Y},
- mg:{n:'Magalu',c:'BR',pct:17.4,fix:5,r:'14,8% a 20% + R$ 5 por item',src:Y},
- sn:{n:'Shein',c:'BR',g:'a',pct:18,r:'18%, ou 20% em roupa feminina',src:Y},
- cb:{n:'Casas Bahia',c:'BR',g:'a',pct:19.8,r:'18,5% a 21%, conforme a categoria',src:Y},
- am:{n:'Americanas',c:'BR',g:'a',pct:15.5,r:'12% a 19%, conforme a categoria',src:Y},
- mlmx:{n:'Mercado Libre',c:'MX',r:'8% a 17%, usando 12,5%, mais MX$ 25 a MX$ 37 abaixo de MX$ 299',src:['Tiendanube, out/2026','https://www.tiendanube.com/mx/blog/comision-mercado-libre-mexico/'],base:p=>p*.125+(p<99?25:p<149?30:p<299?37:0)},
- azmx:{n:'Amazon',c:'MX',g:'a',pct:11.5,r:'8% a 15%, conforme a categoria',src:W},
- wmmx:{n:'Walmart',c:'MX',pct:12.5,r:'10% a 15%',src:W},
- cpmx:{n:'Coppel',c:'MX',r:'até 20% em moda, sem mínimo publicado',src:W},
- lvmx:{n:'Liverpool',c:'MX',r:'até 20% em moda, sem mínimo publicado',src:W},
- ttmx:{n:'TikTok Shop',c:'MX'},
- mlco:{n:'Mercado Libre',c:'CO',pct:13.5,r:'8% a 19%. Há taxa fixa em itens baratos, valor não encontrado',src:['Colombia Move, dez/2026','https://colombiamove.com/blog/cuanto-cobra-mercado-libre-colombia-vender-sin-comision/']},
- faco:{n:'Falabella',c:'CO',g:'a'},exco:{n:'Éxito',c:'CO'},
- wmcl:{n:'Walmart (Lider)',c:'CL',pct:13,r:'8% a 18%, conforme a categoria',src:['página do Walmart Chile, out/2024','https://marketplacelearn.walmart.com/cl/guides/Sobre%20nuestro%20Marketplace/Sobre%20nuestro%20Marketplace/tabla-de-comisiones']},
- mlcl:{n:'Mercado Libre',c:'CL'},facl:{n:'Falabella',c:'CL',g:'a'},pacl:{n:'Paris',c:'CL',g:'a'},ricl:{n:'Ripley',c:'CL',g:'a'},
- mlar:{n:'Mercado Libre',c:'AR',r:'11,8% a 17,1%, usando 14,5%, mais AR$ 1.115 a AR$ 2.810 até AR$ 33.000',src:['JaguarSheet, ago/2026','https://jaguarsheet.com/es/blog/costo-fijo-mercado-libre'],base:p=>p*.145+(p<=15000?1115:p<=25000?2300:p<=33000?2810:0)},
- frar:{n:'Frávega',c:'AR',g:'a'},
- fape:{n:'Falabella',c:'PE',g:'a',pct:16.5,r:'8% a 25%, conforme a categoria',src:['kom.pe, dez/2026','https://kom.pe/vender-falabella-ripley-seller/']},
- mlpe:{n:'Mercado Libre',c:'PE'},ripe:{n:'Ripley',c:'PE',g:'a'}};
+ ml:{n:'Mercado Livre',c:'BR',st:'se',pct:12,cat:{e:13,c:11,m:14,h:11.5,b:14,t:11.5},add:p=>p<12.5?p*.5:p<20?5.5:p<79?6:0,r:'11% a 14% no Clássico, mais até R$ 6 abaixo de R$ 79',x:'De R$ 79 para cima você também paga o frete grátis. A taxa fixa varia com peso e envio.',src:['PrecificaCanal, dez/2026','https://www.precificacanal.com.br/taxas/mercado-livre/']},
+ sh:{n:'Shopee',c:'BR',g:'a',st:'se',band:p=>p<80?20:14,add:p=>p<9?p*.5:p<80?4.5:p<100?16:p<200?20:26,r:'20% + R$ 4,50 até R$ 79,99, depois 14% + R$ 16 a R$ 26',src:PCN},
+ tt:{n:'TikTok Shop',c:'BR',st:'of',band:p=>p<50?10:6,add:p=>p<50?4:6,r:'10% + R$ 4 abaixo de R$ 50, depois 6% + R$ 6',x:'O programa de envio cobra mais 6%, até R$ 50 por item.',src:['TikTok Shop, jul/2026','https://seller-br.tiktok.com/university/essay?knowledge_id=24428156307201']},
+ az:{n:'Amazon',c:'BR',g:'a',st:'of',pct:15,cat:{e:13,c:11,m:14,h:12,b:13,t:12},min:2,r:'10% a 15%, com mínimo de R$ 1 ou R$ 2',x:'Plano Profissional: R$ 19 por mês depois do primeiro ano.',src:['Amazon Brasil','https://venda.amazon.com.br/precos']},
+ mg:{n:'Magalu',c:'BR',st:'se',pct:18,cat:{c:16,m:19,h:19.9},add:(p,c)=>c==='m'||c==='b'?5.5:5,r:'16% a 19,9% + R$ 5 ou R$ 5,50 por item',x:'Loja nova paga 9,9% por 90 dias ou até R$ 100 mil.',src:['PrecificaCanal, dez/2026','https://www.precificacanal.com.br/taxas/magalu/']},
+ sn:{n:'Shein',c:'BR',g:'a',st:'se',pct:18,cat:{m:20},r:'18%, ou 20% em roupa feminina',x:'Loja nova não paga comissão nos primeiros 30 dias.',src:['Nação Digital, dez/2026','https://nacao.digital/blog/taxas-da-shein/']},
+ cb:{n:'Casas Bahia',c:'BR',g:'a',st:'se',pct:19.8,r:'18,5% a 21%, conforme a categoria',src:PCN},
+ am:{n:'Americanas',c:'BR',g:'a',st:'se',pct:15.5,r:'12% a 19%, conforme o departamento',x:'A tabela que encontrei traz data de 2022. Confira antes de usar.',src:PCN},
+ mlmx:{n:'Mercado Libre',c:'MX',st:'se',pct:12.5,cat:{c:10,m:15,b:14,e:12.5},add:p=>p<99?25:p<149?30:p<299?37:0,r:'8% a 17% no Clásica, mais cerca de MX$ 25 a MX$ 37 abaixo de MX$ 299',x:'O valor fixo exato só aparece no simulador da sua conta. De MX$ 299 para cima você paga o frete.',src:SNO},
+ azmx:{n:'Amazon',c:'MX',g:'a',st:'of',pct:15,cat:{e:10,c:10},band:(p,c)=>c==='b'?(p<=200?12:15):c==='t'?(p<=300?8:15):null,min:8,r:'8% a 15% na maioria, com mínimo de MX$ 8',x:'IVA incluído. Mensalidade de MX$ 75 ou MX$ 600 depois do primeiro ano.',src:['Amazon México','https://vender.amazon.com.mx/precios']},
+ wmmx:{n:'Walmart',c:'MX',st:'se',pct:15,cat:{e:10,c:10},r:'10% em eletrônicos, 15% na maioria, 20% em joias',x:'Parcelamento sem juros soma cerca de 4,5 pontos.',src:['Snowball Partners, dez/2026','https://snowballpartners.co/blogs/walmart-marketplace-mexico-guia-2026']},
+ cpmx:{n:'Coppel',c:'MX',st:'se',pct:17,min:20,r:'14% a 19,8%, com mínimo de MX$ 20 por item',x:'A Coppel faz a entrega e cobra de você.',src:['ICEX, governo da Espanha','https://www.icex.es/es/servicios/consultoria-estrategica/comercio-electronico-transformacion-digital/icex-comercio-digital/servicios/mercados-electronicos/detalle.a2v4i000001mkduuag']},
+ lvmx:{n:'Liverpool',c:'MX',st:'se',pct:17,cat:{e:12,c:11,h:19},r:'8% a 19%, 17% na maioria',x:'Mensalidade de MX$ 600, grátis nos primeiros 4 meses.',src:['Clique, tabela do contrato','https://clique.mx/pages/calculadora-de-comisiones-y-costos-al-vender-en-liverpool-marketplace-2026']},
+ ttmx:{n:'TikTok Shop',c:'MX',st:'se',pct:6,add:()=>6,r:'6% + MX$ 6 por item',x:'O programa de envio cobra mais 8%, com teto por item. Loja nova não paga comissão por 60 dias.',src:['TikTok Shop México, guia independente','https://tiktokshopmexico.com.mx/blog/comisiones-tiktok-shop-mexico/']},
+ mlco:{n:'Mercado Libre',c:'CO',st:'se',pct:16.5,cat:{e:18,c:19,m:18.5,h:15,t:16},r:'8% a 19%, conforme a categoria',x:'De CO$ 60.000 para cima você paga o frete. As fontes divergem sobre uma taxa fixa em itens baratos.',src:['Melium10, 2026','https://melium10.com/herramientas/calculadora-comisiones-mercadolibre/colombia']},
+ exco:{n:'Éxito',c:'CO',st:'of',pct:14,iva:19,r:'8% a 20%, mais IVA de 19% sobre a comissão',x:'A tabela por categoria não é pública.',src:['Éxito','https://www.exito.com/marketplace']},
+ faco:{n:'Falabella',c:'CO',g:'a',st:'es',pct:18.5,r:'12% a 25%, segundo um único guia',x:'A tabela oficial existe, mas não abriu para mim. Frete cobrado à parte.',src:['Comercio Electrónico LATAM, ago/2026','https://comercioelectronico.lat/guias/como-vender-en-varios-marketplaces-latam/']},
+ mlcl:{n:'Mercado Libre',c:'CL',st:'se',pct:12.5,r:'8% a 17% no Clásica',x:'O frete vem à parte: de CL$ 800 em itens baratos a CL$ 3.050 acima de CL$ 19.990, no pacote mais leve.',src:['Servi Marketing, nov/2026','https://servimarketing.cl/articulos/cuanto-cuesta-vender-en-mercado-libre-y-falabella/']},
+ facl:{n:'Falabella',c:'CL',g:'a',st:'se',pct:15,cat:{e:10,c:10,m:20,h:20,b:20,t:16},r:'6% a 20%, 15% na maioria',x:'O frete vem à parte: CL$ 1.290 a CL$ 3.890 por unidade, no pacote de até 1 kg.',src:['Servi Marketing, nov/2026','https://servimarketing.cl/articulos/cuanto-cuesta-vender-en-mercado-libre-y-falabella/']},
+ pacl:{n:'Paris',c:'CL',g:'a',st:'of',pct:13,cat:{e:12,c:9,m:18,h:16,b:16,t:16},r:'8% a 18%, conforme a categoria',src:['Paris Marketplace, abr/2026','https://ayuda.marketplace.paris.cl/tabla-de-comisiones-comerciales-mkp-paris/']},
+ ricl:{n:'Ripley',c:'CL',g:'a',st:'of',pct:15,cat:{e:16,c:13,m:20,h:18,b:22,t:18},add:p=>p<=5000?990:0,r:'5% a 30%, mais CL$ 990 em itens de até CL$ 5.000',x:'O frete vem à parte, conforme o tamanho.',src:['Ripley Chile','https://ripley.zendesk.com/hc/es-419/articles/8592465972759-Comisiones-y-otros-cobros-en-el-Marketplace-de-Ripley-com']},
+ wmcl:{n:'Walmart (Lider)',c:'CL',st:'of',pct:14,cat:{e:9.5,c:9.5,m:16,h:15,b:13,t:16},r:'8% a 18%, conforme a categoria',x:'A tabela oficial é de outubro de 2024.',src:['Walmart Chile, out/2024','https://marketplacelearn.walmart.com/cl/guides/Transf%C3%B3rmate%20en%20nuestro%20Seller/Sobre%20nuestro%20Marketplace/tabla-de-comisiones']},
+ mlar:{n:'Mercado Libre',c:'AR',st:'se',pct:14.5,cat:{e:15.5,c:12.5,m:15.5,h:14.35,b:15,t:16.5},add:p=>p<15000?1330:p<24000?2740:p<33000?3320:0,r:'11,6% a 17,8%, mais AR$ 1.330 a AR$ 3.320 abaixo de AR$ 33.000',x:'Muda com a província. De AR$ 33.000 para cima você paga o frete.',src:['Neto Posta, out/2026','https://netoposta.com.ar/costos-mercado-libre-2026/']},
+ frar:{n:'Frávega',c:'AR',g:'a',x:'A página oficial diz que cobra por venda despachada, mas não informa quanto. O valor aparece no Seller Center.',src:['Frávega','https://www.fravega.com/e/vende-en-fravega/']},
+ mlpe:{n:'Mercado Libre',c:'PE',st:'se',pct:13.5,add:p=>p<39?2:0,r:'8% a 19% no Clásica, mais S/ 2 abaixo de S/ 39',x:'De S/ 39 para cima você paga o frete, a partir de S/ 3,80.',src:['Producto Winner, out/2026','https://productowinner.com/blog/comisiones-mercado-libre-peru']},
+ fape:{n:'Falabella',c:'PE',g:'a',st:'se',pct:16.5,cat:{e:11.5,c:11.5,m:25,b:15.5},r:'8% a 25%, conforme a categoria',x:'Frete cobrado à parte.',src:['kom.pe, tabela de mai/2026','https://kom.pe/vender-falabella-ripley-seller/']},
+ ripe:{n:'Ripley',c:'PE',g:'a',x:'A tabela fica no seu contrato. Um vendedor de esportes relata 22%, e há S/ 2 fixos em itens de até S/ 39.',src:['Producto Winner, out/2026','https://productowinner.com/blog/vender-en-ripley-marketplace']}};
+const ST_={of:['Página oficial','--ok'],se:['Fonte secundária','--mid'],es:['Estimativa','--bad']};
 /* o que o seller escolheu: ligados, taxas dele, marketplaces próprios, imposto por país */
 const MK=Object.assign({act:['ml','sh','tt','mlmx','azmx'],ov:{},own:{},tax:{},pais:'BR'},store.get('mk')||{});
-const setup=(k,x)=>{CH[k]=x;x.fee=p=>{const o=MK.ov[k];return o?p*o.pct/100+(p?o.fix:0):x.base?x.base(p):p*(x.pct||0)/100+(p?x.fix||0:0)}};
+const rate=(k,p,c='g')=>{const x=CH[k],o=MK.ov[k];return o?o.pct:(x.band&&x.band(p,c))??x.cat?.[c]??x.pct??0};
+const setup=(k,x)=>{CH[k]=x;x.fee=(p,c='g')=>{if(!p)return 0;const o=MK.ov[k];if(o)return p*o.pct/100+o.fix;const v=p*rate(k,p,c)/100;return Math.max(v,x.min||0)*(1+(x.iva||0)/100)+(x.add?x.add(p,c):x.fix||0)}};
 Object.entries(MK.own).forEach(([k,o])=>CH[k]={...o,own:1});
 Object.keys(CH).forEach(k=>setup(k,CH[k]));
-const ready=k=>!!(MK.ov[k]||CH[k].base||CH[k].pct!=null);
+const ready=k=>!!(MK.ov[k]||CH[k].band||CH[k].pct!=null);
 const activeOf=c=>Object.keys(CH).filter(k=>CH[k].c===c&&MK.act.includes(k)&&ready(k));
 const actives=()=>Object.keys(PAIS).filter(c=>activeOf(c).length);
 pais=actives().includes(MK.pais)?MK.pais:actives()[0]||'BR';
 const taxOf=c=>(MK.tax[c]??PAIS[c].t)/100;
 const em=k=>(CH[k].g?'na ':'no ')+CH[k].n,de=k=>(CH[k].g?'da ':'do ')+CH[k].n;
 let K=activeOf(pais);
-const S0={price:8490,cost:3200,back:1500,cpc:45,pack:0,fix:150000,ads:8,ret:4,tgt:20,conv:2.5,qty:200,share:40,mode:'tgt',ch:'sh',view:'B',tab:0,cup:10,cap:0,kit:2};
+const S0={price:8490,cost:3200,back:1500,cpc:45,pack:0,fix:150000,ads:8,ret:4,tgt:20,conv:2.5,qty:200,share:40,mode:'tgt',cat:'g',ch:'sh',view:'B',tab:0,cup:10,cap:0,kit:2};
 const ST={},fresh=c=>{const f=PAIS[c].f,o={...S0};['price','cost','back','cpc','fix'].forEach(k=>{const v=S0[k]*f,m=PAIS[c].d?1:100;o[k]=Math.round(v/m)*m||m});o.ch=c==='BR'?'sh':activeOf(c)[0];return o};
 let S=ST[pais]=fresh(pais);if(!K.includes(S.ch))S.ch=K[0];
-function exp(k,P,a=S.ads,u=1){const c=(S.cost*u+S.pack)/100,r=S.ret/100;return (1-r)*(P-c-CH[k].fee(P)-P*taxOf(CH[k].c))-r*S.back/100-P*a/100}
+function exp(k,P,a=S.ads,u=1){const c=(S.cost*u+S.pack)/100,r=S.ret/100;return (1-r)*(P-c-CH[k].fee(P,S.cat)-P*taxOf(CH[k].c))-r*S.back/100-P*a/100}
 const find=(k,ok)=>{const u=C().u;for(let c=100;c<=600000;c+=10){const p=c*u/100;if(ok(p))return p}return null};
 const ideal=k=>find(k,P=>exp(k,P)/P*100>=S.tgt);
 /* preço menor que sobra mais (degrau) */
 function lower(k,P){let b=null,now=exp(k,P);const u=C().u;for(let c=100;c*u<P*100;c+=10){const s=exp(k,c*u/100);if(s>now+.005*u&&(!b||s>b.s))b={p:c*u/100,s}}return b}
 function calc(k){const typed=S.price/100,I=ideal(k),P=S.mode==='tgt'&&I?I:typed,p=exp(k,P),mc=exp(k,P,0),c=(S.cost+S.pack)/100,r=S.ret/100,conv=S.conv/100,cpc=S.cpc/100,sh=S.share/100,n=S.qty;
  const eq=P?mc/P*100:0,alvo=eq-S.tgt,min=find(k,x=>exp(k,x)>=0),unit=sh*p+(1-sh)*mc,mine=P&&conv?cpc/(conv*P)*100:0;
- const parts=[(1-r)*c,(1-r)*CH[k].fee(P)*(P?1:0),(1-r)*P*taxOf(CH[k].c),P*S.ads/100,r*(P+S.back/100),Math.max(0,p)];
+ const parts=[(1-r)*c,(1-r)*CH[k].fee(P,S.cat)*(P?1:0),(1-r)*P*taxOf(CH[k].c),P*S.ads/100,r*(P+S.back/100),Math.max(0,p)];
  return {P,p,m:P?p/P*100:0,mc,parts,reach:!!I,eq,roaseq:eq>0?100/eq:null,roasobj:alvo>0?100/alvo:null,cpa:Math.max(0,mc),cpc:Math.max(0,mc)*conv,cpcobj:Math.max(0,mc-P*S.tgt/100)*conv,clk:conv?1/conv:null,mine:mine>0?100/mine:null,acosnow:mine,
   mcp:eq,roi:c?p/c*100:null,mkp:c?P/c:null,min,cup:P&&min?Math.max(0,(1-min/P)*100):null,fat:n*P,luc:n*unit-S.fix/100,inv:n*sh*P*S.ads/100,tacos:S.ads*sh,pe:unit>0?Math.ceil(S.fix/100/unit):null}}
 /* ===== termos ===== */
@@ -273,7 +282,7 @@ const numf=(k,l)=>`<label class="f"><span>${l}</span><div><input data-num="${k}"
 const slider=(k,l,max,cls='sl',min=0)=>`<div class="${cls}"><label><span>${l}</span><b data-t="${k}"></b></label><input type="range" data-range="${k}" min="${min}" max="${max}" aria-label="${l.replace(/<button.*<\/button>/,'')}"></div>`;
 const target=()=>slider('tgt','Margem que você quer',40,'sl tg',5);
 const back=()=>`<button type="button" class="btn g follow" data-follow>Aplicar o preço da margem</button>`;
-const base=()=>money('cost','Custo do produto')+slider('ads',`Anúncio, ACOS${q('acos')}`,30)+slider('ret','Vendas devolvidas',20)+money('back','Custo de cada devolução');
+const base=()=>`<label class="f"><span>Categoria</span><div><select id="cat">${Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div></label>`+money('cost','Custo do produto')+slider('ads',`Anúncio, ACOS${q('acos')}`,30)+slider('ret','Vendas devolvidas',20)+money('back','Custo de cada devolução');
 const mets=list=>`<div class="ms">${list.map(([k,f])=>`<div class="m"><span>${HELP[k][0]}${q(k)}</span>${val('a.'+k,f)}</div>`).join('')}</div>`;
 const G=[['Anúncio',[['eq','pc'],['roaseq','x'],['roasobj','x'],['mine','x'],['cpa','R'],['cpc','R'],['cpcobj','R'],['clk','n']],numf('conv','Taxa de conversão (%)')+money('cpc','CPC que você paga hoje')],
  ['Saúde do preço',[['mc','R'],['roi','pc'],['mkp','x'],['min','R'],['cup','pc']],money('pack','Embalagem e outros')],
@@ -294,7 +303,7 @@ function sections(){all('[data-sec]').forEach(e=>e.hidden=!ON[e.dataset.sec]);al
 /* B */
 $('vB').innerHTML=`<div class="foco" id="foco"><section class="box pick"><div class="srch"><input id="find" type="search" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" placeholder="Buscar produto por nome ou SKU" aria-label="Buscar produto por nome ou SKU"><ul id="found" role="listbox" aria-label="Produtos encontrados" hidden></ul></div><div class="cur" id="cur" aria-live="polite"></div></section><section class="box stackk"><h2>Seu produto</h2>${base()}</section>
 <div class="stackk"><section class="box stage"><div class="seg" id="chs"></div><span class="lab" data-t="lab.sel"></span><div class="hero"><em data-cur></em><input data-money="price" data-hero inputmode="numeric" autocomplete="off" aria-label="Preço de venda"></div>${back()}${target()}
-<div class="stats" id="stats"><div><span class="lab">Sobra por venda</span>${val('a.p','R')}</div><div><span class="lab">Margem</span>${val('a.m','pc')}</div><div data-sec="adv"><span class="lab">ROAS de equilíbrio${q('roaseq')}</span>${val('a.roaseq','x')}</div></div>${bar('a')}<div class="leg" style="justify-content:center;margin-top:10px">${PARTS.map(a=>`<span><i class="dot" style="background:${a[1]}"></i>${a[0]}</span>`).join('')}</div><div class="step" data-step="a" style="margin-top:14px"></div><div class="save"><input id="pname" maxlength="40" placeholder="Nome do produto" aria-label="Nome do produto"><input id="psku" maxlength="30" placeholder="SKU" aria-label="SKU, opcional" autocomplete="off"><button type="button" class="btn" id="psave">Salvar produto</button></div><p class="note" id="psaved" aria-live="polite"></p><p class="warnl" id="taxwarn"></p></section></div>
+<div class="stats" id="stats"><div><span class="lab">Sobra por venda</span>${val('a.p','R')}</div><div><span class="lab">Margem</span>${val('a.m','pc')}</div><div data-sec="adv"><span class="lab">ROAS de equilíbrio${q('roaseq')}</span>${val('a.roaseq','x')}</div></div>${bar('a')}<div class="leg" style="justify-content:center;margin-top:10px">${PARTS.map(a=>`<span><i class="dot" style="background:${a[1]}"></i>${a[0]}</span>`).join('')}</div><p class="warnl" id="how" style="text-align:center"></p><div class="step" data-step="a" style="margin-top:14px"></div><div class="save"><input id="pname" maxlength="40" placeholder="Nome do produto" aria-label="Nome do produto"><input id="psku" maxlength="30" placeholder="SKU" aria-label="SKU, opcional" autocomplete="off"><button type="button" class="btn" id="psave">Salvar produto</button></div><p class="note" id="psaved" aria-live="polite"></p><p class="warnl" id="taxwarn"></p></section></div>
 <div class="stackk" data-sec="cmp"><section class="box stackk"><div class="sh"><h2>Compare os canais</h2><button type="button" class="off" data-toggle="cmp">Ocultar</button></div><div class="stackk" id="minis"></div></section></div>
 <section class="box tools"><h2>Mostrar na tela</h2><div class="tgs">${panel('preco')}</div></section>
 <div class="extra" id="extra"><section class="box" data-sec="cupom"><div class="sh"><h2>Cupom</h2><button type="button" class="off" data-toggle="cupom">Ocultar</button></div><div class="chips" id="cup">${[0,5,10,15,20,30].map(n=>`<button type="button" data-cup="${n}">${n?n+'%':'Sem'}</button>`).join('')}</div><div class="cupf">${money('cap','Desconto máximo do cupom (0 = sem limite)')}</div><div class="res"><div><span class="lab">Comprador paga</span>${val('cp.P','R')}</div><div><span class="lab">Sobra com o cupom</span>${val('cp.p','R')}</div></div><div class="say" id="cupsay"></div></section>
@@ -334,7 +343,9 @@ function update(){const D={};K.forEach(k=>D[k]=calc(k));
  all('[data-col]').forEach(e=>e.classList.toggle('sel',e.dataset.col===S.ch));
  all('[data-sel]').forEach(e=>{if(e.closest('.seg'))e.classList.toggle('on',e.dataset.sel===S.ch)});
  all('[data-tab]').forEach(e=>e.classList.toggle('on',+e.dataset.tab===S.tab));all('[data-pane]').forEach(e=>e.hidden=+e.dataset.pane!==S.tab);
- extras(D.a);rCur(D.a);}
+ extras(D.a);rCur(D.a);$('cat').value=S.cat;
+ const o=MK.ov[sel]||CH[sel].own,x=CH[sel],f=x.fee(D.a.P,S.cat),own=x.cat?.[S.cat]!=null||x.band||S.cat==='g';
+ $('how').innerHTML=D.a.P?`Taxa ${esc(de(sel))}: <b>${R(f)}</b>, ${pc(f/D.a.P*100)} do preço. ${o?'Informada por você':ST_[x.st][0]+(own?'':', valor geral')}. <button type="button" data-s="mercados">Ver a regra</button>`:''}
 function paint(k,v,d){const e=document.querySelector(`[data-v="${k}"]`);tw(e,v,R);if(d)e.style.setProperty('--v',d)}
 function extras(d){const k=S.ch,P=d.P,u=S.kit;
  /* cupom */
@@ -407,25 +418,27 @@ $('drop').addEventListener('drop',e=>read(e.dataTransfer.files[0]));
 $('copy').onclick=()=>{const ok=()=>$('copied').textContent='Copiado.',no=()=>{$('ctext').select();$('copied').textContent='Texto selecionado. Copie com Ctrl+C.'};navigator.clipboard?navigator.clipboard.writeText($('ctext').value).then(ok,no):no()};
 /* ===== produtos: a mesma lista em todas as páginas ===== */
 const baseOf=k=>{const g=PAIS[CH[k].c];return{ads:8,ret:4,back:g.d?Math.round(15*g.f):Math.round(15*g.f/100)*100,pack:0}};
+const CAT={'Fone Bluetooth':'e','Luminária LED':'h','Garrafa térmica':'h','Mouse sem fio':'e'};
 const SKU={'Fone Bluetooth':'FON-01','Luminária LED':'LUM-02','Garrafa térmica':'GAR-03','Suporte veicular':'SUP-04','Mouse sem fio':'MOU-05','Película 3D':'PEL-06'};
-const EX=[['Fone Bluetooth','mlmx',120,269,90],['Luminária LED','azmx',160,349,60],['Fone Bluetooth','mlco',45000,99900,70],['Garrafa térmica','wmcl',8000,19990,50],['Luminária LED','mlar',14000,29990,80],['Fone Bluetooth','fape',40,99.9,60],['Luminária LED','sh',38,84.9,120],['Fone Bluetooth','sh',28,59.9,210],['Suporte veicular','sh',19,29.9,90],['Mouse sem fio','ml',31,54.9,140],['Película 3D','tt',1.2,9.9,300]].map(([n,k,c,p,q])=>({n,sku:SKU[n],k,c,p,q,...baseOf(k)}));
+const EX=[['Fone Bluetooth','mlmx',120,269,90],['Luminária LED','azmx',160,349,60],['Fone Bluetooth','mlco',45000,99900,70],['Garrafa térmica','wmcl',8000,19990,50],['Luminária LED','mlar',14000,29990,80],['Fone Bluetooth','fape',40,99.9,60],['Luminária LED','sh',38,84.9,120],['Fone Bluetooth','sh',28,59.9,210],['Suporte veicular','sh',19,29.9,90],['Mouse sem fio','ml',31,54.9,140],['Película 3D','tt',1.2,9.9,300]].map(([n,k,c,p,q])=>({n,sku:SKU[n],cat:CAT[n]||'g',k,c,p,q,...baseOf(k)}));
 const mine=()=>PR.filter(x=>CH[x.k].c===pais);
 let PR=store.get('produtos');if(!Array.isArray(PR)||!PR.every(x=>x&&CH[x.k]&&x.p>0))PR=EX.map(x=>({...x}));
 const keep=()=>store.set('produtos',PR);
-const sobra=(x,p=x.p,k=x.k)=>{const r=x.ret/100;return (1-r)*(p-x.c-x.pack-CH[k].fee(p)-p*taxOf(CH[k].c))-r*x.back-p*x.ads/100};
+const sobra=(x,p=x.p,k=x.k)=>{const r=x.ret/100;return (1-r)*(p-x.c-x.pack-CH[k].fee(p,x.cat)-p*taxOf(CH[k].c))-r*x.back-p*x.ads/100};
 const marg=x=>sobra(x)/x.p*100;
 /* produto num degrau: existe preço menor que sobra mais */
 function stepOf(x){let best=null;const u=PAIS[CH[x.k].c].u;for(let c=100;c*u<Math.round(x.p*100);c+=10){const s=sobra(x,c*u/100);if(s>sobra(x)+.005*u&&(!best||s>best.s))best={p:c*u/100,s}}return best}
 const reach=(x,m)=>{for(let c=Math.round(x.p*100);c<=x.p*500;c+=10*PAIS[CH[x.k].c].u)if(sobra(x,c/100)/c*1e4>=m)return c/100;return null};
 let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)};
 function openPrice(x,p=x.p){const c=CH[x.k].c;if(!MK.act.includes(x.k))MK.act.push(x.k);cur=x;if(c!==pais||!K.includes(x.k))setPais(c);
- Object.assign(S,{cost:Math.round(x.c*100),price:Math.round(p*100),ads:x.ads,ret:x.ret,back:Math.round(x.back*100),pack:Math.round(x.pack*100),qty:x.q,ch:x.k,mode:'man'});$('pname').value=x.n;$('psku').value=x.sku||'';$('psaved').textContent='';$('cur').classList.remove('new');$('cur').offsetWidth;$('cur').classList.add('new');go('preco')}
+ Object.assign(S,{cost:Math.round(x.c*100),price:Math.round(p*100),ads:x.ads,ret:x.ret,back:Math.round(x.back*100),pack:Math.round(x.pack*100),qty:x.q,ch:x.k,cat:x.cat||'g',mode:'man'});$('pname').value=x.n;$('psku').value=x.sku||'';$('psaved').textContent='';$('cur').classList.remove('new');$('cur').offsetWidth;$('cur').classList.add('new');go('preco')}
 /* produto selecionado: o que está salvo e o que ainda é teste */
 function rCur(d){const e=$('cur'),x=cur;e.classList.toggle('on',!!x);$('psave').textContent=!x?'Salvar produto':S.ch===x.k?'Salvar alterações':'Salvar '+em(S.ch);
  let h;if(!x)h='<span>Nenhum produto selecionado. Busque um salvo ou calcule um novo.</span>';else{
-  const near=(a,b)=>Math.abs(a-b)<.006,same=near(d.P,x.p)&&near(S.cost/100,x.c)&&near(S.back/100,x.back)&&near(S.pack/100,x.pack)&&S.ads===x.ads&&S.ret===x.ret&&S.qty===x.q,at=`${CH[x.k].n} a ${R(x.p)}`;
+  const near=(a,b)=>Math.abs(a-b)<.006,same=near(d.P,x.p)&&near(S.cost/100,x.c)&&near(S.back/100,x.back)&&near(S.pack/100,x.pack)&&S.ads===x.ads&&S.ret===x.ret&&S.cat===(x.cat||'g')&&S.qty===x.q,at=`${CH[x.k].n} a ${R(x.p)}`;
   h=`<span><b>${esc(x.n)}</b><small>${x.sku?'SKU '+esc(x.sku)+' · ':''}Salvo: ${esc(at)}${S.ch!==x.k?`. Testando ${esc(em(S.ch))}`:same?'':'. Alterações não salvas'}</small></span><button type="button" class="x" id="curx">Limpar</button>`}
  if(e._h!==h)e.innerHTML=e._h=h}
+$('cat').onchange=e=>{S.cat=e.target.value;update()};
 $('cur').onclick=e=>{if(e.target.id!=='curx')return;cur=null;$('pname').value=$('psku').value='';$('psaved').textContent='';update();$('find').focus()};
 /* busca por nome ou SKU, sem diferenciar acento nem maiúscula */
 const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -489,7 +502,7 @@ $('ifile').onchange=e=>readList(e.target.files[0]);
 $('idrop').addEventListener('drop',e=>readList(e.dataTransfer.files[0]));
 $('psave').onclick=()=>{const d=calc(S.ch),n=$('pname').value.trim();if(!n){$('pname').focus();$('psaved').textContent='Dê um nome ao produto para salvar.';return}
  if(!(d.P>0)){$('psaved').textContent='Digite um preço antes de salvar.';return}
- const sku=$('psku').value.trim(),own=cur&&cur.k===S.ch?cur:null,x={n,sku,k:S.ch,c:S.cost/100,p:Math.round(d.P*100)/100,q:Math.round(S.qty),ads:S.ads,ret:S.ret,back:S.back/100,pack:S.pack/100};
+ const sku=$('psku').value.trim(),own=cur&&cur.k===S.ch?cur:null,x={n,sku,cat:S.cat,k:S.ch,c:S.cost/100,p:Math.round(d.P*100)/100,q:Math.round(S.qty),ads:S.ads,ret:S.ret,back:S.back/100,pack:S.pack/100};
  const dup=PR.find(y=>y!==own&&y.k===x.k&&sameSku(y.sku,sku));if(dup){$('psaved').textContent=`O SKU ${sku} já é de ${dup.n} ${em(S.ch)}. Use outro ou busque esse produto.`;return}
  if(own){PR[PR.indexOf(own)]=x;cur=x;keep()}else cur=upsert(x);
  update();$('psaved').textContent=`${n} salvo em Produtos, ${em(S.ch)}, a ${R(d.P)}. O Hoje já está vigiando.`};
@@ -516,7 +529,7 @@ $('alybtn').onclick=()=>alyOpen(!$('aly').classList.contains('on'));$('alyx').on
 const sugs=()=>$('sug').innerHTML=['Quais produtos dão prejuízo?','Que preço dá 20% de margem?','O que mudou nas taxas?',`Quanto ${em(S.ch).replace(/^n/,'')} cobra de um item de ${R(60*C().f)}?`].map(t=>`<button type="button">${t}</button>`).join('');
 const bubble=(c,h)=>{const d=document.createElement('div');d.className='bub '+c;d.innerHTML=h;$('log').appendChild(d);$('log').scrollTop=1e6;return d};
 function answer(t){const s=t.toLowerCase(),lk=(p,l)=>`<button type="button" class="go" data-s="${p}">${l}</button>`,k=K.find(x=>s.includes(CH[x].n.toLowerCase()))||S.ch,v=num((s.match(/(?:[a-z]{1,2}\$|s\/)\s*([\d.,]+)/)||[])[1]);
- if(v>0)return`Num item de ${R(v)}, a taxa ${de(k)} seria ${R(CH[k].fee(v))}, pelos valores de exemplo.${lk('preco','Abrir o Preço')}`;
+ if(v>0)return`Num item de ${R(v)}, a taxa ${de(k)} seria ${R(CH[k].fee(v,S.cat))} (${CATS[S.cat].toLowerCase()}).${lk('preco','Abrir o Preço')}`;
  if(/preju|quais|produto/.test(s)){const b=mine().filter(x=>sobra(x)<=0);return(b.length?`${b.length} ${b.length>1?'dão':'dá'} prejuízo: ${b.map(x=>`${esc(x.n)} (${pc(marg(x))})`).join(', ')}.`:'Nenhum dos seus produtos dá prejuízo hoje.')+lk('hoje','Ver no Hoje')}
  if(/mudou|novidade|taxas|regra/.test(s))return pais!=='BR'?`Ainda não tenho mudanças de regra registradas ${C().em}.`:`A mais recente aqui é a da Shopee, em outubro: a taxa fixa subiu de R$ 4,00 para R$ 4,50.${lk('radar','Ver no Radar')}`;
  const mt=s.match(/(\d+)\s*%/);if(mt||/margem|pre[cç]o/.test(s)){const m=mt?+mt[1]:S.tgt,p=find(k,P=>exp(k,P)/P*100>=m);return p?`Com custo de ${R(S.cost/100)}, ${R(p)} ${em(k)} dá ${m}% de margem.${lk('preco','Testar no Preço')}`:`Com esse custo não encontrei um preço que dê ${m}% ${em(k)}.`}
@@ -533,6 +546,9 @@ $('plans').onclick=e=>{if(e.target.dataset.plan!==undefined)toast('Protótipo: n
 $('bill').onclick=e=>{const y=e.target.dataset.y;if(!y)return;yearly=y==='1';[...$('bill').children].forEach(b=>b.classList.toggle('on',b===e.target));rPlanos()};
 /* ===== marketplaces ===== */
 let mkc=pais;
+/* IVA embutido no preço: 19% por fora equivale a 16% do preço final */
+const IVA={MX:16,CO:19,CL:19,AR:21,PE:18},ivaIn=v=>Math.round(v/(100+v)*1000)/10;
+const TX=Object.fromEntries(Object.entries({MX:'O marketplace também retém 2,5% de ISR e 8% de IVA de quem tem RFC. É adiantamento do seu imposto, não custo extra.',CO:'O marketplace pode fazer retenções, que variam com o seu regime.',CL:'',AR:'Ingresos Brutos muda com a província e já entra em parte na comissão do Mercado Libre.',PE:'No Peru ele se chama IGV.'}).map(([c,t])=>[c,`O IVA de ${IVA[c]}% já vem dentro do preço. Quem é do regime geral desconta o IVA das compras, então o valor real costuma ser menor que o cheio. ${t}`.trim()]));
 const pn=t=>{const n=parseFloat(String(t).replace(/\./g,m=>/,/.test(t)?'':m).replace(',','.'));return isFinite(n)?n:NaN};
 const br=v=>String(v).replace('.',',');
 function rMk(){const P=PAIS[mkc];
@@ -540,10 +556,12 @@ function rMk(){const P=PAIS[mkc];
  $('mks').innerHTML=Object.keys(CH).filter(k=>CH[k].c===mkc).map(k=>{const x=CH[k],o=MK.ov[k],on=MK.act.includes(k)&&ready(k),r=ready(k);
   return`<section class="box mk ${on?'on':''}"><div class="hd"><h2>${esc(x.n)}</h2><button type="button" class="swt" role="switch" aria-checked="${on}" aria-label="${esc(x.n)}" data-act="${k}"><i></i></button></div>
   <p>${o||x.own?`Sua taxa: ${br((o||x).pct)}%${(o||x).fix?` + ${P.s} ${br((o||x).fix)}`:''}`:x.r||'Comissão pública não encontrada.'}</p>
-  <p class="note">${o||x.own?'Informada por você.':x.src?`Fonte: <a href="${x.src[1]}" target="_blank" rel="noopener" style="color:inherit">${x.src[0]}</a>${x.pct!=null&&/ a /.test(x.r)?`. Na conta: ${br(x.pct)}%`:''}`:x.ex?'Valor de exemplo.':'Informe a sua para ligar.'}</p>
+  ${!o&&!x.own&&x.x?`<p class="note">${x.x}</p>`:''}
+  <p class="note">${o||x.own?'Informada por você.':`${x.st?`<span class="badge" style="--v:var(${ST_[x.st][1]})">${ST_[x.st][0]}</span> `:''}<a href="${x.src[1]}" target="_blank" rel="noopener" style="color:inherit">${x.src[0]}</a>${x.pct!=null&&/ a /.test(x.r)?`. No geral, a conta usa ${br(x.pct)}%`:''}`}</p>
   <details ${r?'':'open'}><summary>${r?'Usar a minha taxa':'Informar a comissão'}</summary><div class="two3"><label class="f"><span>Comissão (%)</span><div><input data-ovp="${k}" inputmode="decimal" autocomplete="off" value="${o?br(o.pct):''}"></div></label><label class="f"><span>Fixa por venda</span><div><em>${P.s}</em><input data-ovf="${k}" inputmode="decimal" autocomplete="off" placeholder="0" value="${o&&o.fix?br(o.fix):''}"></div></label></div><button type="button" class="btn g" data-ov="${k}" style="margin-top:8px">Salvar taxa</button> ${o?`<button type="button" class="x" data-un="${k}">Voltar ao padrão</button>`:''}${x.own?`<button type="button" class="x" data-rm="${k}">Remover</button>`:''}</details></section>`}).join('');
  $('mkcur').textContent=P.s;$('taxlab').textContent=`Imposto ${P.em} (%)`;$('taxin').value=br(taxOf(mkc)*100);
- $('taxnote').textContent=mkc==='BR'?'O exemplo usa 4%. Troque pela sua alíquota.':'Começa em zero porque depende do seu regime. Enquanto estiver zerado, a sobra aparece maior do que a real.'}
+ $('taxnote').textContent=mkc==='BR'?'O exemplo usa 4%. Troque pela sua alíquota.':TX[mkc];const v=IVA[mkc];$('taxiva').hidden=!v;$('taxiva').textContent=v?`Usar o IVA cheio, ${br(ivaIn(v))}% do preço`:''}
+$('taxiva').onclick=()=>{MK.tax[mkc]=ivaIn(IVA[mkc]);saveMk();buildCh();rMk();toast('Imposto aplicado '+PAIS[mkc].em+'.')};
 /* depois de qualquer mudança: recalcula canais e país atuais */
 function sync(){const a=actives();setPais(a.includes(mkc)?mkc:a.includes(pais)?pais:a[0]);rMk()}
 $('mkpais').onclick=e=>{const b=e.target.closest('[data-c]');if(b){mkc=b.dataset.c;if(actives().includes(mkc))setPais(mkc);rMk()}};

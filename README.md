@@ -14,6 +14,6 @@ Protótipos da Vendaly, plataforma para sellers de marketplace.
 
 - `vendaly-v4/index.html`: o site inteiro (Hoje, Preço, Produtos, Repasse, Radar, Planos e a assistente). O nome da assistente fica na constante `IA`.
 
-- `vendaly-v5/index.html`: versão atual. Marketplaces de seis países com a moeda de cada um, busca de produto por nome ou SKU no Preço e indicação do produto selecionado. As taxas ficam na constante `CH`, com a fonte de cada uma.
+- `vendaly-v5/index.html`: versão atual. Marketplaces de seis países com a moeda de cada um, busca de produto por nome ou SKU no Preço e indicação do produto selecionado. As taxas (gerais e por categoria) ficam na constante `CH`, com a fonte e o nível de confiança de cada uma.
 
-As taxas e notícias são de exemplo e ainda não foram conferidas nas páginas oficiais.
+As notícias são de exemplo. As taxas da v5 foram pesquisadas em 23/12/2026 e as das versões anteriores são de exemplo.
